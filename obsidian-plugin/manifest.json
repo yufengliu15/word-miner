@@ -1,0 +1,9 @@
+{
+  "id": "word-miner-receiver",
+  "name": "Word Miner Receiver",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Receives mined words from the Word Miner browser extension over a local 127.0.0.1 endpoint and writes them into your vault. No terminal, no native host.",
+  "author": "Yufeng",
+  "isDesktopOnly": true
+}

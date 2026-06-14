@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <title>Word Miner 测试页</title>
+  <style>
+    body { font: 17px/1.9 "PingFang SC", sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; }
+    .flex { display: flex; gap: 16px; }
+    .flex > div { flex: 1; border: 1px solid #ccc; padding: 12px; border-radius: 8px; }
+    a { color: #06c; }
+  </style>
+</head>
+<body>
+  <h1>科学家在北京发现新行星</h1>
+  <p>
+    中国科学家于2026年3月在北京大学宣布，他们利用新的望远镜技术发现了一颗距离地球约四十光年的行星。
+    研究团队的摄影师在图书馆整理了大量资料，并将研究成果发表在国际期刊上。
+  </p>
+  <p>
+    鲁迅曾经说过，时间就像海绵里的水。我喜欢学习中文，因为汉字非常有趣。
+    昨天下雨了，我们在家里吃了饭，然后看了一部关于人工智能的纪录片。
+  </p>
+  <div class="flex">
+    <div>这是一个弹性布局的盒子，用来测试包裹单词的时候页面布局不会被破坏。</div>
+    <div>第二个盒子包含<a href="https://example.com">一个指向外部网站的链接</a>，点击链接里的词不应该跳转。</div>
+  </div>
+  <p>
+    繁體中文測試：我們在臺北的圖書館學習，攝影師拍了很多照片。
+  </p>
+  <p>Mixed English and 中文 text with numbers like 三十 and 2026 to verify the numeral skip.</p>
+</body>
+</html>

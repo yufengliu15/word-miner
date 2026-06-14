@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      font: 13px/1.5 system-ui, sans-serif;
+      max-width: 460px;
+      margin: 0;
+      padding: 16px;
+      color: #e6e6e6;
+      background: #2b2d31;
+    }
+    h1 { font-size: 15px; color: #ffb400; }
+    label { display: block; margin: 14px 0 4px; font-weight: 600; }
+    .hint { font-size: 12px; color: #999; margin: 2px 0 0; }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border: 1px solid #555;
+      border-radius: 5px;
+      background: #3a3d42;
+      color: #e6e6e6;
+      font: inherit;
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+    button {
+      margin-top: 16px;
+      padding: 7px 14px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      background: #3a3d42;
+      color: #e6e6e6;
+      font: inherit;
+      cursor: pointer;
+    }
+    #saved { color: #8fc97f; margin-left: 10px; }
+    .fixed { color: #aaa; }
+  </style>
+</head>
+<body>
+  <h1>Word Miner settings</h1>
+
+  <label>Dictionaries</label>
+  <div class="fixed">
+    Segmentation + lookup are dictionary-driven, so the parser is
+    language-agnostic. Bundled dictionaries load per language; more can be added
+    without changing the extension.
+  </div>
+  <p class="hint">
+    Dictionaries ship inside the extension and never change mid-session, so the
+    same sentence always segments identically.
+  </p>
+
+  <label class="row">
+    <input type="checkbox" id="offerNames" />
+    Offer names (proper nouns) for mining
+  </label>
+  <p class="hint">
+    ON: people and places are mineable, you decide per word. OFF: all proper
+    nouns auto-ignored. Numbers are always skipped.
+  </p>
+
+  <h2 style="font-size: 13px; margin: 18px 0 0; color: #ffb400;">
+    Where "Send to vault" writes
+  </h2>
+  <p class="hint">
+    Tried in order: Obsidian plugin → native host → download fallback. Set up
+    whichever one you want; the rest can stay blank.
+  </p>
+
+  <label for="serverUrl">Obsidian plugin URL (recommended, no terminal)</label>
+  <div class="row">
+    <input
+      type="text"
+      id="serverUrl"
+      placeholder="http://127.0.0.1:27123"
+      style="flex: 1"
+    />
+    <button id="testServer" type="button" style="margin-top: 0">Test</button>
+  </div>
+  <p class="hint" id="testResult">
+    Install the "Word Miner Receiver" Obsidian plugin (enable it in Obsidian),
+    then this URL writes straight to your vault. Obsidian must be running. Click
+    Test to check it's reachable. Optional token below if you set one.
+  </p>
+  <label for="serverToken">Plugin token (optional)</label>
+  <input type="text" id="serverToken" placeholder="(blank unless set in plugin)" />
+
+  <label for="vaultFile">Native host: vault mined.txt (absolute path)</label>
+  <input
+    type="text"
+    id="vaultFile"
+    placeholder="/Users/you/Vault/_wiki/mining/mined.txt"
+  />
+  <p class="hint">
+    Where the native host writes, straight into your vault. Set this, then run
+    <code>./host/install.sh</code> once and reload the extension. The host
+    needs no path of its own: this setting travels with each write. Leave blank
+    to use the download fallback below.
+  </p>
+
+  <label for="downloadPath">Fallback path (inside the Downloads folder)</label>
+  <input type="text" id="downloadPath" placeholder="word-miner/mined.txt" />
+  <p class="hint">
+    Used only when the native host isn't installed. Firefox extensions can
+    only write inside Downloads, so point your vault at it with a symlink:<br />
+    <code>ln -s ~/Downloads/word-miner/mined.txt &lt;vault&gt;/_wiki/mining/mined.txt</code>
+  </p>
+
+  <button id="save">Save</button><span id="saved"></span>
+
+  <script src="options.js"></script>
+</body>
+</html>

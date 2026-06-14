@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      font: 13px/1.45 system-ui, sans-serif;
+      width: 260px;
+      margin: 0;
+      padding: 12px;
+      background: #2b2d31;
+      color: #e6e6e6;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: #ffb400;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 6px 0;
+      padding: 7px 10px;
+      border: 1px solid #555;
+      border-radius: 6px;
+      background: #3a3d42;
+      color: #e6e6e6;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+    button:hover { background: #45494f; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    .stats { margin: 8px 0; color: #aaa; }
+    .stats b { color: #e6e6e6; }
+    #status { min-height: 16px; margin-top: 8px; font-size: 12px; color: #8fc97f; }
+    #status.err { color: #e08080; }
+    a { color: #7fb4e0; font-size: 12px; }
+    .legend { font-size: 11px; color: #999; margin-top: 10px; border-top: 1px solid #444; padding-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Word Miner</h1>
+  <button id="scan">Scan page</button>
+  <div class="stats">
+    Unknown Words: <b id="learningCount">0</b><br />
+    Known Words: <b id="knownCount">0</b>
+  </div>
+  <button id="copy">Copy full mined.txt (clipboard tier)</button>
+  <div id="status"></div>
+  <div class="legend">
+    hover a word, then: <b>1</b> unknown · <b>2</b> learning · <b>3</b> known ·
+    <b>4</b> ignore<br />
+    <b>shift</b> or <b>click</b> = info card with definition + "Send to vault"<br />
+    red = unknown · yellow = learning<br />
+    <a href="#" id="options">Settings</a>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

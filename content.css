@@ -1,0 +1,137 @@
+/* Word Miner word states. Inline-only styling: background/outline/underline,
+   never padding, margin, or display — zero layout shift on the host page. */
+
+.wm-word {
+  border-radius: 2px;
+}
+
+/* hovered word: the target for the 1/2/3/4 keys and Shift */
+.wm-word.wm-hover {
+  box-shadow: 0 0 0 2px rgba(127, 180, 224, 0.95) !important;
+}
+
+/* 1 · unknown: red highlight, the default offer */
+.wm-word.wm-unknown {
+  background: rgba(235, 80, 80, 0.3);
+  box-shadow: 0 0 0 1px rgba(235, 80, 80, 0.25);
+}
+
+/* 2 · learning: yellow, words you're studying (set with key 2 or Send to vault) */
+.wm-word.wm-learning {
+  background: rgba(255, 180, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 180, 0, 0.7);
+}
+
+/* 3 · known: plain text, no decoration */
+.wm-word.wm-known {
+  background: none;
+}
+
+/* 4 · ignore: plain, faded a touch so a mis-tap is discoverable */
+.wm-word.wm-ignore {
+  background: none;
+  opacity: 0.75;
+}
+
+/* ---------- info card (Shift over a hovered word) ---------- */
+
+.wm-card {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 340px;
+  padding: 10px 12px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #2b2d31;
+  color: #e6e6e6;
+  font: 13px/1.5 system-ui, sans-serif;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.wm-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.wm-card-word {
+  font-size: 22px;
+  color: #ffb400;
+}
+
+.wm-card-pinyin {
+  color: #8fc97f;
+}
+
+.wm-card-def {
+  margin: 2px 0 6px;
+}
+
+.wm-card-alts {
+  margin: 0 0 6px;
+  padding-top: 5px;
+  border-top: 1px solid #444;
+}
+
+.wm-card-alts-label {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #777;
+  margin-bottom: 2px;
+}
+
+.wm-card-alt {
+  font-size: 12px;
+  color: #bbb;
+}
+
+.wm-card-alt-py {
+  color: #8fc97f;
+}
+
+.wm-card-parts {
+  margin: 0 0 6px;
+  padding-top: 5px;
+  border-top: 1px solid #444;
+}
+
+.wm-card-part {
+  font-size: 12px;
+  color: #ccc;
+  margin: 2px 0;
+}
+
+.wm-card-part-hz {
+  color: #ffb400;
+  font-size: 14px;
+}
+
+.wm-card-meta {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.wm-card-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #b06030;
+  border-radius: 6px;
+  background: #3a3d42;
+  color: #e6e6e6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wm-card-btn:hover {
+  background: #45494f;
+}
+
+.wm-card-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

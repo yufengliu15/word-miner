@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Word Miner",
+  "version": "0.1.0",
+  "description": "Segments text on the page, tracks which words you know, and mines unknown words into your vault for AnkiGen. Deterministic, no LLM.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "word-miner@yufeng",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "background": {
+    "scripts": [
+      "segmenter.js",
+      "cedict.js",
+      "pinyin.js",
+      "readings.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Word Miner",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "options_ui": {
+    "page": "options.html"
+  },
+  "permissions": [
+    "storage",
+    "downloads",
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "nativeMessaging"
+  ],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"]
+}
